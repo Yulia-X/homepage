@@ -15,14 +15,14 @@ export default function App() {
                 <div className="text-center mb-4">
                   <div className="inline-block relative mb-4">
                     <ImageWithFallback
-                      src="/avatar.jpg"
+                      src={`${import.meta.env.BASE_URL}avatar.jpg`}
                       alt="Zhiying Xiang"
                       className="w-32 h-32 md:w-40 md:h-40 rounded-full object-cover border-2 border-white shadow-sm mx-auto"
                     />
                   </div>
                   
                   <h1 className="text-2xl font-bold text-slate-900 mb-1">Zhiying Xiang</h1>
-                  <p className="text-slate-500 font-medium mb-4">AI Product Manager @Alibaba</p>
+                  <p className="text-slate-500 font-medium mb-4">AI Eval Product Manager @ByteDance</p>
                 </div>
                 
                 <div className="space-y-3 text-sm text-slate-600">
@@ -34,7 +34,7 @@ export default function App() {
                   </div>
                   <div className="flex items-center gap-2">
                     <Mail className="w-4 h-4 shrink-0 opacity-70" />
-                    <a href="mailto:zhangsan@tsinghua.edu.cn" className="hover:text-blue-600 transition-colors">
+                    <a href="mailto:nishiimizo@gmail.com" className="hover:text-blue-600 transition-colors">
                       nishiimizo@gmail.com
                     </a>
                   </div>
@@ -42,7 +42,10 @@ export default function App() {
               </div>
 
               {/* 社交链接 */}
-              
+              <div className="flex justify-center gap-2">
+                <SocialLink href="https://github.com/Yulia-X" icon={<Github className="w-4 h-4" />} label="GitHub" />
+                <SocialLink href="mailto:nishiimizo@gmail.com" icon={<Mail className="w-4 h-4" />} label="Email" />
+              </div>
             </div>
           </aside>
 
