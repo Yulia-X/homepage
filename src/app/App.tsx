@@ -6,7 +6,7 @@ const EMAIL = 'nishiimizo@gmail.com';
 type Entry = { date: string; title: string; org: string; team?: string; current?: boolean };
 
 const work: Entry[] = [
-  { date: '2026.07 – Now', title: 'AI Eval Product Manager', org: 'ByteDance', current: true },
+  { date: '2026.07 – Now', title: 'AI Eval Product Manager', org: 'ByteDance', team: 'Douyin · Search', current: true },
   { date: '2024.06 – 2026.06', title: 'AI Product Manager', org: 'Alibaba', team: 'Taobao & Tmall Group' },
   { date: '2023.09 – 2024.04', title: 'Product Manager Intern', org: 'Shopee', team: 'Core Service' },
   { date: '2023.06 – 2023.08', title: 'Platform Product Manager Intern', org: 'Tencent', team: 'Tencent Cloud' },
