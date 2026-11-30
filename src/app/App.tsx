@@ -1,5 +1,6 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { Github, Mail, MapPin, Moon, Sun } from 'lucide-react';
+import { DotGlobe, LetterRise, Reveal, Tilt, useReveal } from './effects';
 
 const EMAIL = 'nishiimizo@gmail.com';
 
@@ -29,8 +30,11 @@ const stagger = (i: number) => ({ '--i': i }) as CSSProperties;
 
 export default function App() {
   return (
-    <div className="min-h-screen font-sans text-ink">
-      <div className="mx-auto max-w-[1080px] px-5 py-12 sm:px-8 md:py-20">
+    <div className="relative min-h-screen overflow-x-clip font-sans text-ink">
+      <div className="ambient" aria-hidden />
+      {/* on phones the globe sits in the empty space beside the photo */}
+      <DotGlobe className="globe pointer-events-none absolute -right-16 top-2 h-[300px] w-[300px] md:hidden" />
+      <div className="relative mx-auto max-w-[1080px] px-5 py-12 sm:px-8 md:py-20">
         <div className="flex flex-col gap-14 md:flex-row md:gap-16 lg:gap-20">
           <Sidebar />
 
@@ -40,7 +44,7 @@ export default function App() {
               <div className="space-y-5">
                 <p className="font-display text-[1.45rem] font-light leading-[1.45] tracking-[-0.01em] text-ink sm:text-[1.6rem]">
                   I'm a product manager specializing in AI products, currently working on{' '}
-                  <em className="font-normal text-accent">AI evaluation for Douyin Search</em> at ByteDance.
+                  <em className="sweep font-normal text-accent">AI evaluation for Douyin Search</em> at ByteDance.
                 </p>
                 <p className="max-w-[62ch] text-[0.95rem] leading-[1.8] text-ink-soft">
                   Before that, I spent two years at Alibaba building{' '}
@@ -53,17 +57,21 @@ export default function App() {
               </div>
             </section>
 
-            <section className="rise" style={stagger(3)}>
-              <SectionTitle index="02">Experience</SectionTitle>
+            <section>
+              <Reveal>
+                <SectionTitle index="02">Experience</SectionTitle>
+              </Reveal>
               <Timeline entries={work} />
             </section>
 
-            <section className="rise" style={stagger(4)}>
-              <SectionTitle index="03">Education</SectionTitle>
+            <section>
+              <Reveal>
+                <SectionTitle index="03">Education</SectionTitle>
+              </Reveal>
               <Timeline entries={education} />
             </section>
 
-            <footer className="rise flex items-center justify-between border-t border-rule pt-8 text-xs text-ink-faint" style={stagger(5)}>
+            <footer className="flex items-center justify-between border-t border-rule pt-8 text-xs text-ink-faint">
               <span>© {new Date().getFullYear()} Zhiying Xiang</span>
               <span className="font-display italic">Singapore · Hangzhou</span>
             </footer>
@@ -80,7 +88,8 @@ function Sidebar() {
       <div className="space-y-7 md:sticky md:top-20">
         <div className="rise" style={stagger(0)}>
           <div className="relative mb-7 inline-block">
-            <div className="absolute -inset-2 rounded-full border border-dashed border-accent/40" aria-hidden />
+            <div className="orbit absolute -inset-2 rounded-full border border-dashed border-accent/40" aria-hidden />
+            <Tilt>
             <img
               src={`${import.meta.env.BASE_URL}avatar.jpg`}
               alt="Portrait of Zhiying Xiang"
@@ -88,12 +97,13 @@ function Sidebar() {
               height={640}
               className="relative h-32 w-32 rounded-full object-cover shadow-[0_8px_30px_-12px_rgba(0,0,0,0.35)] md:h-36 md:w-36"
             />
+            </Tilt>
           </div>
 
           <h1 className="font-display text-[2.4rem] font-normal leading-[1.05] tracking-[-0.02em] text-ink">
-            Zhiying
+            <LetterRise text="Zhiying" delay={150} />
             <br />
-            Xiang
+            <LetterRise text="Xiang" delay={480} />
           </h1>
           <p className="mt-3 text-[0.95rem] text-ink-soft">
             AI Eval Product Manager
@@ -128,6 +138,11 @@ function Sidebar() {
           <span className="mx-1 h-5 w-px bg-rule" aria-hidden />
           <ThemeToggle />
         </div>
+
+        {/* on desktop it fills the sidebar below the contact details */}
+        <div className="relative hidden md:block">
+          <DotGlobe className="globe pointer-events-none -ml-10 -mt-4 h-[340px] w-[340px]" />
+        </div>
       </div>
     </aside>
   );
@@ -144,14 +159,16 @@ function SectionTitle({ index, children }: { index: string; children: ReactNode 
 }
 
 function Timeline({ entries }: { entries: Entry[] }) {
+  const ref = useReveal<HTMLOListElement>(0.05);
   return (
-    <ol className="relative">
-      {/* the vertical rule; stops at the last dot */}
-      <div className="absolute bottom-3 left-[5px] top-2 w-px bg-rule md:left-[171px]" aria-hidden />
-      {entries.map((e) => (
+    <ol ref={ref} className="timeline relative">
+      {/* the vertical rule; draws itself downward when the list scrolls into view */}
+      <div className="timeline-rule absolute bottom-3 left-[5px] top-2 w-px bg-rule md:left-[171px]" aria-hidden />
+      {entries.map((e, i) => (
         <li
           key={e.date + e.title}
-          className="group relative grid grid-cols-1 gap-1 pb-7 pl-8 last:pb-0 md:grid-cols-[150px_1fr] md:gap-8 md:pl-0"
+          style={{ '--i': i } as CSSProperties}
+          className="timeline-item group relative grid grid-cols-1 gap-1 pb-7 pl-8 last:pb-0 md:grid-cols-[150px_1fr] md:gap-8 md:pl-0"
         >
           <span
             className={`absolute left-0 top-[7px] h-[11px] w-[11px] rounded-full border-2 md:left-[166px] ${
@@ -167,7 +184,7 @@ function Timeline({ entries }: { entries: Entry[] }) {
           <div className="text-[0.8rem] tabular-nums tracking-wide text-ink-faint md:pt-[3px] md:text-right">
             {e.date}
           </div>
-          <div className="md:pl-2">
+          <div className="transition-transform duration-300 ease-out group-hover:translate-x-1 md:pl-2">
             <h3 className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.98rem] font-semibold leading-snug text-ink">
               {e.title}
               {e.current && (
