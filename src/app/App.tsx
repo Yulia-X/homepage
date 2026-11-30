@@ -39,14 +39,16 @@ export default function App() {
               <SectionTitle index="01">About</SectionTitle>
               <div className="space-y-5">
                 <p className="font-display text-[1.45rem] font-light leading-[1.45] tracking-[-0.01em] text-ink sm:text-[1.6rem]">
-                  I'm a product manager specializing in AI products, focusing on{' '}
-                  <em className="font-normal text-accent">AI agents for design and DevOps</em>.
+                  I'm a product manager specializing in AI products, currently working on{' '}
+                  <em className="font-normal text-accent">AI evaluation for Douyin Search</em> at ByteDance.
                 </p>
                 <p className="max-w-[62ch] text-[0.95rem] leading-[1.8] text-ink-soft">
-                  Before joining Alibaba, I worked at Tencent and ByteDance as a Technical Product Manager Intern,
-                  where I built <strong className="font-semibold text-ink">developer tools</strong> aimed at improving
-                  engineering efficiency. I've shipped multiple products from concept to scale, which gave me solid
-                  insights into developer workflows and what they actually struggle with.
+                  Before that, I spent two years at Alibaba building{' '}
+                  <strong className="font-semibold text-ink">AI agents for design and DevOps</strong>. Earlier, as a
+                  Technical Product Manager Intern at Tencent and ByteDance, I built{' '}
+                  <strong className="font-semibold text-ink">developer tools</strong> aimed at improving engineering
+                  efficiency. I've shipped multiple products from concept to scale, which gave me solid insights into
+                  developer workflows and what they actually struggle with.
                 </p>
               </div>
             </section>
