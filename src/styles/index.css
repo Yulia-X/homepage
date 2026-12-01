@@ -1,3 +1,63 @@
 @import './fonts.css';
 @import './tailwind.css';
 @import './theme.css';
+
+:root {
+  --morandi-bg: #f3ede4;
+  --morandi-surface: #eae1d5;
+  --morandi-paper: #f9f5ef;
+  --morandi-ink: #2b211b;
+  --morandi-body: #5b4c41;
+  --morandi-muted: #8b796b;
+  --morandi-clay: #9c6b53;
+  --morandi-sand: #c8b29e;
+  --morandi-line: rgba(75, 58, 46, 0.14);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--morandi-bg);
+  color: var(--morandi-ink);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--morandi-bg);
+  color: var(--morandi-ink);
+  overflow-x: hidden;
+}
+
+.font-editorial {
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+}
+
+.font-body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* 细腻的艺术纸颗粒噪点，增加实体画册质感 */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.032;
+  mix-blend-mode: multiply;
+}
+
+::selection {
+  background-color: #d8c3ae;
+  color: #2b211b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
