@@ -322,35 +322,95 @@ export default function App() {
                 </p>
               </motion.div>
 
-              {/* 物件 3：可点击展开的 Education 学院信笺 */}
+              {/* 物件 3：Project 卡片（左三） */}
+              <motion.div
+                key={`project-${tidyKey}`}
+                drag
+                dragConstraints={deskRef}
+                dragElastic={0.14}
+                onPointerDown={() => bringToFront('project')}
+                initial={{ opacity: 0, y: 22, rotate: -0.8 }}
+                animate={{ opacity: 1, y: 0, rotate: -0.8 }}
+                whileHover={{
+                  y: -3,
+                  rotate: 0,
+                  boxShadow: '0 22px 40px -20px rgba(43, 33, 27, 0.24)',
+                }}
+                whileDrag={{
+                  scale: 1.03,
+                  rotate: 0.7,
+                  boxShadow: '0 30px 50px -20px rgba(43, 33, 27, 0.3)',
+                  cursor: 'grabbing',
+                }}
+                transition={{ duration: 0.52, delay: 0.1, ease: EASE }}
+                style={{ zIndex: getZ('project') }}
+                className="relative cursor-grab bg-[#F9F5EF] border border-[#4B3A2E]/16 p-4 sm:p-5 shadow-[0_14px_28px_-18px_rgba(43,33,27,0.18)]"
+              >
+                <p className="text-[9px] tracking-[0.2em] uppercase text-[#9C6B53] mb-2">
+                  ✨ Project
+                </p>
+                <a
+                  href="https://weatherlike.site/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onPointerDown={(e) => e.stopPropagation()}
+                  className="group block"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="space-y-1">
+                      <div className="flex items-baseline gap-2 flex-wrap">
+                        <h2 className="font-editorial text-[24px] leading-none text-[#2B211B] group-hover:text-[#9C6B53] transition-colors">
+                          weatherLike
+                        </h2>
+                        <span className="text-[11px] tracking-[0.04em] text-[#8B796B] group-hover:text-[#9C6B53] transition-colors">
+                          weatherlike.site
+                        </span>
+                      </div>
+                      <p className="text-[12.5px] leading-[1.65] text-[#5B4C41]">
+                        An atmospheric weather web app pairing tactile editorial visuals with
+                        real-time forecasts.
+                      </p>
+                    </div>
+                    <span className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 text-[10px] tracking-[0.14em] uppercase border border-[#9C6B53]/40 bg-[#F3EDE4] text-[#9C6B53] group-hover:bg-[#9C6B53] group-hover:text-[#F9F5EF] transition-colors">
+                      <span>Visit</span>
+                      <ArrowUpRight className="w-3 h-3 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </span>
+                  </div>
+                </a>
+              </motion.div>
+            </div>
+
+            {/* 右列（7 列）：Education 信笺（右一） + Work Experience 档案卡叠 */}
+            <div className="lg:col-span-7 space-y-6">
+              {/* 物件 4：可点击展开的 Education 学院信笺（右一） */}
               <motion.div
                 key={`edu-${tidyKey}`}
                 drag
                 dragConstraints={deskRef}
                 dragElastic={0.14}
                 onPointerDown={() => bringToFront('edu')}
-                initial={{ opacity: 0, y: 22, rotate: -0.8 }}
-                animate={{ opacity: 1, y: 0, rotate: -0.8 }}
+                initial={{ opacity: 0, y: 16, rotate: -0.4 }}
+                animate={{ opacity: 1, y: 0, rotate: -0.4 }}
                 whileHover={{
                   y: -3,
                   rotate: 0,
                   boxShadow: '0 20px 38px -20px rgba(43, 33, 27, 0.22)',
                 }}
                 whileDrag={{
-                  scale: 1.03,
-                  rotate: 0.7,
+                  scale: 1.02,
+                  rotate: 0.5,
                   cursor: 'grabbing',
                 }}
-                transition={{ duration: 0.52, delay: 0.1, ease: EASE }}
+                transition={{ duration: 0.5, delay: 0.06, ease: EASE }}
                 style={{ zIndex: getZ('edu') }}
-                className="relative cursor-grab bg-[#F9F5EF] border border-[#4B3A2E]/16 p-4 sm:p-5 shadow-[0_14px_28px_-18px_rgba(43,33,27,0.18)]"
+                className="relative cursor-grab bg-[#F9F5EF] border border-[#4B3A2E]/16 p-5 sm:p-6 shadow-[0_14px_28px_-18px_rgba(43,33,27,0.18)]"
               >
                 <div className="flex items-center justify-between gap-3">
                   <div>
                     <p className="text-[9px] tracking-[0.2em] uppercase text-[#9C6B53]">
                       🎓 Education · 2019 — 2024
                     </p>
-                    <h2 className="font-editorial text-[21px] text-[#2B211B] leading-tight mt-0.5">
+                    <h2 className="font-editorial text-[22px] text-[#2B211B] leading-tight mt-0.5">
                       M.E. Singapore · B.Eng. UESTC
                     </h2>
                   </div>
@@ -397,10 +457,8 @@ export default function App() {
                   )}
                 </AnimatePresence>
               </motion.div>
-            </div>
 
-            {/* 右列（7 列）：Work Experience 档案卡叠 + Project 卡片 */}
-            <div className="lg:col-span-7 space-y-6">
+              {/* 物件 5：Work Experience 档案卡叠 */}
               <motion.div
                 key={`work-${tidyKey}`}
                 drag
@@ -416,68 +474,11 @@ export default function App() {
                   boxShadow: '0 32px 60px -22px rgba(43, 33, 27, 0.3)',
                   cursor: 'grabbing',
                 }}
-                transition={{ duration: 0.55, delay: 0.08, ease: EASE }}
+                transition={{ duration: 0.55, delay: 0.1, ease: EASE }}
                 style={{ zIndex: getZ('work') }}
                 className="relative cursor-grab bg-[#EAE0D3]/85 border border-[#4B3A2E]/16 p-6 sm:p-7 shadow-[0_22px_44px_-22px_rgba(43,33,27,0.24)]"
               >
                 <ExperienceDeck items={WORK_EXPERIENCE} />
-              </motion.div>
-
-              {/* 物件 5：Project 卡片 */}
-              <motion.div
-                key={`project-${tidyKey}`}
-                drag
-                dragConstraints={deskRef}
-                dragElastic={0.14}
-                onPointerDown={() => bringToFront('project')}
-                initial={{ opacity: 0, y: 20, rotate: -0.5 }}
-                animate={{ opacity: 1, y: 0, rotate: -0.5 }}
-                whileHover={{
-                  y: -3,
-                  rotate: 0,
-                  boxShadow: '0 22px 40px -20px rgba(43, 33, 27, 0.24)',
-                }}
-                whileDrag={{
-                  scale: 1.02,
-                  rotate: 0.5,
-                  boxShadow: '0 30px 50px -20px rgba(43, 33, 27, 0.3)',
-                  cursor: 'grabbing',
-                }}
-                transition={{ duration: 0.55, delay: 0.12, ease: EASE }}
-                style={{ zIndex: getZ('project') }}
-                className="relative cursor-grab bg-[#F9F5EF] border border-[#4B3A2E]/16 p-5 sm:p-6 shadow-[0_16px_32px_-20px_rgba(43,33,27,0.2)]"
-              >
-                <p className="text-[9px] tracking-[0.2em] uppercase text-[#9C6B53] mb-2">
-                  ✨ Project
-                </p>
-                <a
-                  href="https://weatherlike.site/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onPointerDown={(e) => e.stopPropagation()}
-                  className="group block"
-                >
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="space-y-1.5">
-                      <div className="flex items-baseline gap-2.5 flex-wrap">
-                        <h2 className="font-editorial text-[26px] leading-none text-[#2B211B] group-hover:text-[#9C6B53] transition-colors">
-                          weatherLike
-                        </h2>
-                        <span className="text-[11px] tracking-[0.04em] text-[#8B796B] group-hover:text-[#9C6B53] transition-colors">
-                          weatherlike.site
-                        </span>
-                      </div>
-                      <p className="text-[13px] leading-[1.68] text-[#5B4C41]">
-                        An atmospheric weather web app pairing tactile editorial visuals with
-                        real-time forecasts.
-                      </p>
-                    </div>
-                    <span className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 text-[10px] tracking-[0.14em] uppercase border border-[#9C6B53]/40 bg-[#F3EDE4] text-[#9C6B53] group-hover:bg-[#9C6B53] group-hover:text-[#F9F5EF] transition-colors">
-                      <span>Visit</span>
-                      <ArrowUpRight className="w-3 h-3 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </span>
-                  </div>
-                </a>
               </motion.div>
             </div>
           </div>
