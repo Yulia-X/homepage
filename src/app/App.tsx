@@ -74,7 +74,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 export default function App() {
   const deskRef = useRef<HTMLDivElement>(null);
   const [tidyKey, setTidyKey] = useState(0);
-  const [zOrder, setZOrder] = useState<string[]>(['profile', 'about', 'edu', 'work']);
+  const [zOrder, setZOrder] = useState<string[]>(['profile', 'about', 'edu', 'work', 'project']);
   const [eduOpen, setEduOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [localTime, setLocalTime] = useState('');
@@ -399,8 +399,8 @@ export default function App() {
               </motion.div>
             </div>
 
-            {/* 右列（7 列）：整张书桌的视觉主角 —— 大尺寸可抽拉 Work Experience 档案卡叠 */}
-            <div className="lg:col-span-7">
+            {/* 右列（7 列）：Work Experience 档案卡叠 + Project 卡片 */}
+            <div className="lg:col-span-7 space-y-6">
               <motion.div
                 key={`work-${tidyKey}`}
                 drag
@@ -421,6 +421,63 @@ export default function App() {
                 className="relative cursor-grab bg-[#EAE0D3]/85 border border-[#4B3A2E]/16 p-6 sm:p-7 shadow-[0_22px_44px_-22px_rgba(43,33,27,0.24)]"
               >
                 <ExperienceDeck items={WORK_EXPERIENCE} />
+              </motion.div>
+
+              {/* 物件 5：Project 卡片 */}
+              <motion.div
+                key={`project-${tidyKey}`}
+                drag
+                dragConstraints={deskRef}
+                dragElastic={0.14}
+                onPointerDown={() => bringToFront('project')}
+                initial={{ opacity: 0, y: 20, rotate: -0.5 }}
+                animate={{ opacity: 1, y: 0, rotate: -0.5 }}
+                whileHover={{
+                  y: -3,
+                  rotate: 0,
+                  boxShadow: '0 22px 40px -20px rgba(43, 33, 27, 0.24)',
+                }}
+                whileDrag={{
+                  scale: 1.02,
+                  rotate: 0.5,
+                  boxShadow: '0 30px 50px -20px rgba(43, 33, 27, 0.3)',
+                  cursor: 'grabbing',
+                }}
+                transition={{ duration: 0.55, delay: 0.12, ease: EASE }}
+                style={{ zIndex: getZ('project') }}
+                className="relative cursor-grab bg-[#F9F5EF] border border-[#4B3A2E]/16 p-5 sm:p-6 shadow-[0_16px_32px_-20px_rgba(43,33,27,0.2)]"
+              >
+                <p className="text-[9px] tracking-[0.2em] uppercase text-[#9C6B53] mb-2">
+                  ✨ Project
+                </p>
+                <a
+                  href="https://weatherlike.site/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onPointerDown={(e) => e.stopPropagation()}
+                  className="group block"
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="space-y-1.5">
+                      <div className="flex items-baseline gap-2.5 flex-wrap">
+                        <h2 className="font-editorial text-[26px] leading-none text-[#2B211B] group-hover:text-[#9C6B53] transition-colors">
+                          weatherLike
+                        </h2>
+                        <span className="text-[11px] tracking-[0.04em] text-[#8B796B] group-hover:text-[#9C6B53] transition-colors">
+                          weatherlike.site
+                        </span>
+                      </div>
+                      <p className="text-[13px] leading-[1.68] text-[#5B4C41]">
+                        An atmospheric weather web app pairing tactile editorial visuals with
+                        real-time forecasts.
+                      </p>
+                    </div>
+                    <span className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 text-[10px] tracking-[0.14em] uppercase border border-[#9C6B53]/40 bg-[#F3EDE4] text-[#9C6B53] group-hover:bg-[#9C6B53] group-hover:text-[#F9F5EF] transition-colors">
+                      <span>Visit</span>
+                      <ArrowUpRight className="w-3 h-3 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </span>
+                  </div>
+                </a>
               </motion.div>
             </div>
           </div>
