@@ -75,7 +75,7 @@ export default function App() {
   const deskRef = useRef<HTMLDivElement>(null);
   const [tidyKey, setTidyKey] = useState(0);
   const [zOrder, setZOrder] = useState<string[]>(['profile', 'about', 'edu', 'work', 'project']);
-  const [eduOpen, setEduOpen] = useState(false);
+  const [eduOpen, setEduOpen] = useState(true);
   const [copied, setCopied] = useState(false);
   const [localTime, setLocalTime] = useState('');
 
@@ -406,13 +406,13 @@ export default function App() {
                 className="relative cursor-grab bg-[#F9F5EF] border border-[#4B3A2E]/16 p-5 sm:p-6 shadow-[0_14px_28px_-18px_rgba(43,33,27,0.18)]"
               >
                 <div className="flex items-center justify-between gap-3">
-                  <div>
-                    <p className="text-[9px] tracking-[0.2em] uppercase text-[#9C6B53]">
-                      🎓 Education · 2019 — 2024
-                    </p>
-                    <h2 className="font-editorial text-[22px] text-[#2B211B] leading-tight mt-0.5">
-                      M.E. Singapore · B.Eng. UESTC
+                  <div className="flex items-baseline gap-2.5 flex-wrap">
+                    <h2 className="font-editorial text-[24px] text-[#2B211B] leading-none">
+                      🎓 Education
                     </h2>
+                    <span className="text-[10px] tracking-[0.18em] uppercase text-[#9C6B53]">
+                      2019 — 2024
+                    </span>
                   </div>
                   <button
                     type="button"
@@ -421,7 +421,7 @@ export default function App() {
                       e.stopPropagation();
                       setEduOpen((v) => !v);
                     }}
-                    className="shrink-0 px-2.5 py-1 text-[10px] tracking-[0.14em] uppercase border border-[#9C6B53]/40 bg-[#F3EDE4] text-[#9C6B53] hover:bg-[#9C6B53] hover:text-[#F9F5EF] transition-colors cursor-pointer"
+                    className="shrink-0 px-2.5 py-1 text-[10px] tracking-[0.14em] uppercase border border-[#4B3A2E]/18 bg-[#F3EDE4] text-[#5B4C41] hover:border-[#9C6B53] hover:text-[#2B211B] transition-colors cursor-pointer"
                   >
                     {eduOpen ? 'Fold' : 'Open'}
                   </button>
@@ -436,18 +436,23 @@ export default function App() {
                       transition={{ duration: 0.3, ease: EASE }}
                       className="overflow-hidden"
                     >
-                      <div className="mt-3.5 pt-3.5 border-t border-dashed border-[#4B3A2E]/18 space-y-3">
-                        {EDUCATIONS.map((edu) => (
-                          <div key={edu.date} className="space-y-0.5">
+                      <div className="mt-4 pt-4 border-t border-dashed border-[#4B3A2E]/16 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                        {EDUCATIONS.map((edu, idx) => (
+                          <div
+                            key={edu.date}
+                            className={`space-y-1 ${
+                              idx === 1 ? 'sm:border-l sm:border-[#4B3A2E]/12 sm:pl-5' : ''
+                            }`}
+                          >
                             <div className="flex items-baseline justify-between gap-2">
-                              <span className="font-editorial text-[17px] text-[#2B211B]">
+                              <span className="font-editorial text-[19px] text-[#2B211B] leading-none">
                                 {edu.degree}
                               </span>
-                              <span className="font-editorial text-[12.5px] text-[#9C6B53]">
+                              <span className="font-editorial text-[13px] text-[#9C6B53]">
                                 {edu.date}
                               </span>
                             </div>
-                            <p className="text-[12px] leading-relaxed text-[#6D5D51]">
+                            <p className="text-[12px] leading-[1.6] text-[#6D5D51]">
                               {edu.school}
                             </p>
                           </div>
