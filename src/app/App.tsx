@@ -366,9 +366,11 @@ export default function App() {
                           weatherlike.site
                         </span>
                       </div>
-                      <p className="text-[12.5px] leading-[1.65] text-[#5B4C41]">
-                        An atmospheric weather web app pairing tactile editorial visuals with
-                        real-time forecasts.
+                      <p className="text-[12.5px] leading-[1.68] text-[#5B4C41]">
+                        A weather-aware outfit &amp; digital wardrobe web app that pairs real-time
+                        local forecasts with your personal closet. Manage wardrobe items, explore
+                        daily styling inspiration, and get tailored outfit suggestions for whatever
+                        the day brings.
                       </p>
                     </div>
                     <span className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 text-[10px] tracking-[0.14em] uppercase border border-[#9C6B53]/40 bg-[#F3EDE4] text-[#9C6B53] group-hover:bg-[#9C6B53] group-hover:text-[#F9F5EF] transition-colors">
