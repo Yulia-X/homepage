@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Check, Copy, MapPin, RotateCcw } from 'lucide-react';
 import { AnimatePresence, motion, useMotionTemplate, useMotionValue } from 'motion/react';
 import { ExperienceDeck, type WorkItem } from './components/ExperienceDeck';
+import { DeskIntroLoader } from './components/DeskIntroLoader';
 
 const WORK_EXPERIENCE: WorkItem[] = [
   {
@@ -129,6 +130,9 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen bg-[#ECE4D9] text-[#2B211B] font-body flex flex-col overflow-x-clip">
+      {/* 开场加载帷幕 */}
+      <DeskIntroLoader />
+
       {/* 极细亚麻/纸张颗粒纹理 */}
       <div aria-hidden="true" className="paper-grain pointer-events-none fixed inset-0 z-40" />
 
