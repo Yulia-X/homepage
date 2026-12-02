@@ -123,13 +123,14 @@ export function ExperienceDeck({ items }: { items: WorkItem[] }) {
                     zIndex: 10 - offset,
                   }}
                   exit={{
-                    x: direction > 0 ? 260 : -260,
-                    y: -22,
-                    rotate: direction > 0 ? 11 : -11,
+                    x: direction > 0 ? 280 : -280,
+                    y: -26,
+                    rotate: direction > 0 ? 14 : -14,
+                    rotateY: direction > 0 ? 22 : -22,
                     opacity: 0,
-                    scale: 0.94,
+                    scale: 0.92,
                   }}
-                  transition={{ duration: 0.4, ease: EASE }}
+                  transition={{ type: 'spring', stiffness: 220, damping: 24, mass: 0.85 }}
                   onPointerDown={(e) => {
                     if (isTop) e.stopPropagation();
                   }}
@@ -171,7 +172,10 @@ export function ExperienceDeck({ items }: { items: WorkItem[] }) {
                     </span>
                     {item.current ? (
                       <span className="inline-flex items-center gap-1.5 text-[10px] tracking-[0.2em] uppercase px-2.5 py-0.5 border border-[#9C6B53]/45 text-[#9C6B53] bg-[#9C6B53]/[0.08]">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#9C6B53]" />
+                        <span className="relative flex h-1.5 w-1.5">
+                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#9C6B53] opacity-60" />
+                          <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#9C6B53]" />
+                        </span>
                         Present
                       </span>
                     ) : (
@@ -221,22 +225,31 @@ export function ExperienceDeck({ items }: { items: WorkItem[] }) {
           {items.map((item, idx) => {
             const active = idx === index;
             return (
-              <button
+              <motion.button
                 key={item.date + item.subtitle}
                 type="button"
+                whileHover={{ y: -1.5 }}
+                whileTap={{ scale: 0.96 }}
                 onPointerDown={(e) => e.stopPropagation()}
                 onClick={(e) => {
                   e.stopPropagation();
                   goTo(idx);
                 }}
-                className={`px-2.5 py-1 text-[11px] border transition-all cursor-pointer ${
+                className={`relative px-2.5 py-1 text-[11px] border transition-colors cursor-pointer overflow-hidden ${
                   active
-                    ? 'border-[#9C6B53] bg-[#9C6B53] text-[#F9F5EF] font-medium shadow-xs'
+                    ? 'border-[#9C6B53] text-[#F9F5EF] font-medium'
                     : 'border-[#4B3A2E]/16 bg-[#F9F5EF]/80 text-[#5B4C41] hover:border-[#9C6B53]/60 hover:text-[#2B211B]'
                 }`}
               >
-                {item.shortLabel}
-              </button>
+                {active && (
+                  <motion.span
+                    layoutId="activeMilestonePill"
+                    transition={{ type: 'spring', stiffness: 340, damping: 28 }}
+                    className="absolute inset-0 bg-[#9C6B53] -z-0"
+                  />
+                )}
+                <span className="relative z-10">{item.shortLabel}</span>
+              </motion.button>
             );
           })}
         </div>

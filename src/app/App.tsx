@@ -1,6 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Check, Copy, MapPin, RotateCcw } from 'lucide-react';
-import { AnimatePresence, motion, useMotionTemplate, useMotionValue } from 'motion/react';
+import {
+  AnimatePresence,
+  motion,
+  useMotionTemplate,
+  useMotionValue,
+  useSpring,
+  useTransform,
+} from 'motion/react';
 import { ExperienceDeck, type WorkItem } from './components/ExperienceDeck';
 import { DeskIntroLoader } from './components/DeskIntroLoader';
 
@@ -80,19 +87,27 @@ export default function App() {
   const [copied, setCopied] = useState(false);
   const [localTime, setLocalTime] = useState('');
 
-  // 桌面柔和自然窗光跟随鼠标
+  // 桌面柔和自然窗光 + 3D 微视角倾斜跟随鼠标
   const lightX = useMotionValue(50);
   const lightY = useMotionValue(40);
-  const deskLight = useMotionTemplate`radial-gradient(760px circle at ${lightX}% ${lightY}%, rgba(255, 250, 242, 0.55) 0%, rgba(232, 221, 206, 0.14) 45%, transparent 72%)`;
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const smoothX = useSpring(pointerX, { stiffness: 70, damping: 24 });
+  const smoothY = useSpring(pointerY, { stiffness: 70, damping: 24 });
+  const deskRotateY = useTransform(smoothX, [-1, 1], [-1.8, 1.8]);
+  const deskRotateX = useTransform(smoothY, [-1, 1], [1.4, -1.4]);
+  const deskLight = useMotionTemplate`radial-gradient(780px circle at ${lightX}% ${lightY}%, rgba(255, 250, 242, 0.62) 0%, rgba(232, 221, 206, 0.16) 45%, transparent 72%)`;
 
   useEffect(() => {
     const onMove = (e: MouseEvent) => {
       lightX.set((e.clientX / window.innerWidth) * 100);
       lightY.set((e.clientY / window.innerHeight) * 100);
+      pointerX.set((e.clientX / window.innerWidth) * 2 - 1);
+      pointerY.set((e.clientY / window.innerHeight) * 2 - 1);
     };
     window.addEventListener('mousemove', onMove, { passive: true });
     return () => window.removeEventListener('mousemove', onMove);
-  }, [lightX, lightY]);
+  }, [lightX, lightY, pointerX, pointerY]);
 
   useEffect(() => {
     const updateTime = () => {
@@ -136,19 +151,46 @@ export default function App() {
       {/* 极细亚麻/纸张颗粒纹理 */}
       <div aria-hidden="true" className="paper-grain pointer-events-none fixed inset-0 z-40" />
 
-      {/* 柔和自然窗光 */}
+      {/* 柔和自然窗光 + 缓慢摇曳的午后日光斑 */}
       <motion.div
         aria-hidden="true"
         style={{ background: deskLight }}
         className="pointer-events-none fixed inset-0 z-0"
+      />
+      <motion.div
+        aria-hidden="true"
+        animate={{
+          x: [0, 28, -18, 0],
+          y: [0, -16, 14, 0],
+          opacity: [0.35, 0.52, 0.35],
+        }}
+        transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
+        className="pointer-events-none fixed -top-24 left-[12%] w-[480px] h-[480px] rounded-full bg-[#FFF9F0]/60 blur-3xl z-0"
+      />
+      <motion.div
+        aria-hidden="true"
+        animate={{
+          x: [0, -24, 18, 0],
+          y: [0, 18, -12, 0],
+          opacity: [0.28, 0.45, 0.28],
+        }}
+        transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
+        className="pointer-events-none fixed -bottom-24 right-[10%] w-[520px] h-[520px] rounded-full bg-[#DFCBB5]/55 blur-3xl z-0"
       />
 
       {/* 顶部极简书桌边栏 */}
       <header className="relative z-30 border-b border-[#4B3A2E]/12 bg-[#ECE4D9]/85 backdrop-blur-md">
         <div className="max-w-[1360px] mx-auto px-5 sm:px-8 h-14 flex items-center justify-between text-xs">
           <div className="flex items-center gap-3">
-            <span className="font-editorial text-xl tracking-[0.02em] text-[#2B211B]">
-              ☕ Yulia&apos;s Desk
+            <span className="font-editorial text-xl tracking-[0.02em] text-[#2B211B] inline-flex items-center gap-1.5">
+              <motion.span
+                animate={{ rotate: [0, -8, 6, 0] }}
+                transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut', repeatDelay: 3 }}
+                className="inline-block origin-bottom"
+              >
+                ☕
+              </motion.span>
+              <span>Yulia&apos;s Desk</span>
             </span>
           </div>
 
@@ -156,24 +198,42 @@ export default function App() {
             <span className="hidden sm:inline text-[11px] tracking-[0.16em] uppercase text-[#8B796B]">
               SG / HZ · {localTime || 'GMT+8'}
             </span>
-            <button
+            <motion.button
               type="button"
+              whileHover={{ y: -1 }}
+              whileTap={{ scale: 0.96 }}
               onClick={() => setTidyKey((k) => k + 1)}
               className="inline-flex items-center gap-1.5 px-3 py-1 text-[10px] tracking-[0.16em] uppercase border border-[#4B3A2E]/20 bg-[#F9F5EF] text-[#5B4C41] hover:border-[#9C6B53] hover:text-[#2B211B] transition-colors cursor-pointer"
             >
-              <RotateCcw className="w-3 h-3" />
+              <motion.span
+                key={tidyKey}
+                initial={{ rotate: 0 }}
+                animate={{ rotate: tidyKey > 0 ? -360 : 0 }}
+                transition={{ duration: 0.55, ease: EASE }}
+                className="inline-flex"
+              >
+                <RotateCcw className="w-3 h-3" />
+              </motion.span>
               <span>Tidy Desk</span>
-            </button>
+            </motion.button>
           </div>
         </div>
       </header>
 
-      {/* 俯视 3D 书桌主舞台（5 : 7 不对称布局，突出 Work Experience 核心主角） */}
+      {/* 俯视 3D 书桌主舞台（5 : 7 不对称布局，整张桌板随鼠标轻微 3D 俯仰） */}
       <main
         ref={deskRef}
+        style={{ perspective: 1600 }}
         className="relative z-10 flex-1 max-w-[1360px] w-full mx-auto px-5 sm:px-8 py-7 sm:py-9 flex items-center"
       >
-        <div className="relative w-full border border-[#4B3A2E]/12 bg-[#F3EDE4]/75 p-5 sm:p-7 lg:p-9 shadow-[inset_0_1px_18px_rgba(43,33,27,0.04)]">
+        <motion.div
+          style={{
+            rotateX: deskRotateX,
+            rotateY: deskRotateY,
+            transformStyle: 'preserve-3d',
+          }}
+          className="relative w-full border border-[#4B3A2E]/12 bg-[#F3EDE4]/75 p-5 sm:p-7 lg:p-9 shadow-[inset_0_1px_18px_rgba(43,33,27,0.04),0_30px_60px_-36px_rgba(43,33,27,0.18)]"
+        >
           {/* 桌垫微弱十字点阵 */}
           <div
             aria-hidden="true"
@@ -493,7 +553,7 @@ export default function App() {
               </motion.div>
             </div>
           </div>
-        </div>
+        </motion.div>
       </main>
     </div>
   );
