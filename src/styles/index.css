@@ -61,3 +61,24 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* 拍立得/卡片柔光扫过 */
+.photo-shine {
+  background: linear-gradient(115deg, transparent 28%, rgba(255, 252, 245, 0.58) 50%, transparent 72%);
+  background-size: 240% 100%;
+  background-position: 150% 0;
+  transition: background-position 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .photo-shine {
+  background-position: -50% 0;
+}
+
+/* 轻微呼吸闪点 */
+@keyframes twinkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.85; }
+  50% { transform: scale(1.22) rotate(12deg); opacity: 1; }
+}
+.animate-twinkle {
+  display: inline-block;
+  animation: twinkle 3.2s ease-in-out infinite;
+}
